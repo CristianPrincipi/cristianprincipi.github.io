@@ -1,0 +1,373 @@
+@import "tailwindcss";
+@import "tw-animate-css";
+@import "shadcn/tailwind.css";
+@import "@fontsource-variable/geist";
+
+@custom-variant dark (&:is(.dark *));
+
+@theme inline {
+    --font-heading: var(--font-serif);
+    --font-sans: 'Geist Variable', ui-sans-serif, sans-serif;
+    --font-serif: 'Newsreader', Georgia, serif;
+    --font-mono: 'DM Mono', ui-monospace, Menlo, monospace;
+    --color-sidebar-ring: var(--sidebar-ring);
+    --color-sidebar-border: var(--sidebar-border);
+    --color-sidebar-accent-foreground: var(--sidebar-accent-foreground);
+    --color-sidebar-accent: var(--sidebar-accent);
+    --color-sidebar-primary-foreground: var(--sidebar-primary-foreground);
+    --color-sidebar-primary: var(--sidebar-primary);
+    --color-sidebar-foreground: var(--sidebar-foreground);
+    --color-sidebar: var(--sidebar);
+    --color-chart-5: var(--chart-5);
+    --color-chart-4: var(--chart-4);
+    --color-chart-3: var(--chart-3);
+    --color-chart-2: var(--chart-2);
+    --color-chart-1: var(--chart-1);
+    --color-ring: var(--ring);
+    --color-input: var(--input);
+    --color-border: var(--border);
+    --color-destructive: var(--destructive);
+    --color-accent-foreground: var(--accent-foreground);
+    --color-accent: var(--accent);
+    --color-muted-foreground: var(--muted-foreground);
+    --color-muted: var(--muted);
+    --color-secondary-foreground: var(--secondary-foreground);
+    --color-secondary: var(--secondary);
+    --color-primary-foreground: var(--primary-foreground);
+    --color-primary: var(--primary);
+    --color-popover-foreground: var(--popover-foreground);
+    --color-popover: var(--popover);
+    --color-card-foreground: var(--card-foreground);
+    --color-card: var(--card);
+    --color-foreground: var(--foreground);
+    --color-background: var(--background);
+    --radius-sm: calc(var(--radius) * 0.6);
+    --radius-md: calc(var(--radius) * 0.8);
+    --radius-lg: var(--radius);
+    --radius-xl: calc(var(--radius) * 1.4);
+    --radius-2xl: calc(var(--radius) * 1.8);
+    --radius-3xl: calc(var(--radius) * 2.2);
+    --radius-4xl: calc(var(--radius) * 2.6);
+    --color-chart-line-primary: var(--chart-line-primary);
+    --color-chart-line-secondary: var(--chart-line-secondary);
+    --color-chart-brush-border: var(--chart-brush-border);
+    --color-chart-tooltip-background: var(--chart-tooltip-background);
+    --color-chart-tooltip-foreground: var(--chart-tooltip-foreground);
+    --color-chart-tooltip-muted: var(--chart-tooltip-muted);
+    --color-chart-scale-02: var(--chart-scale-02);
+    --color-chart-scale-03: var(--chart-scale-03);
+    --color-chart-scale-04: var(--chart-scale-04);
+    --color-chart-scale-05: var(--chart-scale-05);
+    --color-chart-segment-line: var(--chart-segment-line);
+    --color-chart-segment-background: var(--chart-segment-background);
+    --color-chart-marker-badge-foreground: var(--chart-marker-badge-foreground);
+    --color-chart-marker-badge-background: var(--chart-marker-badge-background);
+    --color-chart-indicator-secondary-color: var(--chart-indicator-secondary-color);
+    --color-chart-indicator-color: var(--chart-indicator-color);
+    --color-chart-scale-pattern-color: var(--chart-scale-pattern-color);
+    --chart-scale-05: var(--chart-scale-05);
+    --chart-scale-04: var(--chart-scale-04);
+    --chart-scale-03: var(--chart-scale-03);
+    --chart-scale-02: var(--chart-scale-02);
+    --color-chart-scale-01: var(--chart-scale-01);
+    --color-chart-scale-mix: var(--chart-scale-mix);
+    --color-chart-label: var(--chart-label);
+    --color-chart-marker-foreground: var(--chart-marker-foreground);
+    --color-chart-marker-border: var(--chart-marker-border);
+    --color-chart-marker-background: var(--chart-marker-background);
+    --chart-tooltip-muted: var(--chart-tooltip-muted);
+    --chart-tooltip-foreground: var(--chart-tooltip-foreground);
+    --chart-tooltip-background: var(--chart-tooltip-background);
+    --chart-brush-border: var(--chart-brush-border);
+    --color-chart-grid: var(--chart-grid);
+    --color-chart-crosshair: var(--chart-crosshair);
+    --chart-line-secondary: var(--chart-line-secondary);
+    --chart-line-primary: var(--chart-line-primary);
+    --color-chart-foreground-muted: var(--chart-foreground-muted);
+    --color-chart-foreground: var(--chart-foreground);
+    --color-chart-background: var(--chart-background);
+    --color-chart-negative: var(--chart-negative);
+    --color-chart-positive: var(--chart-positive);
+}
+
+:root {
+    --background: oklch(1 0 0);
+    --foreground: oklch(0.145 0 0);
+    --card: oklch(1 0 0);
+    --card-foreground: oklch(0.145 0 0);
+    --popover: oklch(1 0 0);
+    --popover-foreground: oklch(0.145 0 0);
+    --primary: oklch(0.205 0 0);
+    --primary-foreground: oklch(0.985 0 0);
+    --secondary: oklch(0.97 0 0);
+    --secondary-foreground: oklch(0.205 0 0);
+    --muted: oklch(0.97 0 0);
+    --muted-foreground: oklch(0.556 0 0);
+    --accent: oklch(0.97 0 0);
+    --accent-foreground: oklch(0.205 0 0);
+    --destructive: oklch(0.577 0.245 27.325);
+    --border: oklch(0.922 0 0);
+    --input: oklch(0.922 0 0);
+    --ring: oklch(0.708 0 0);
+    --chart-1: oklch(0.87 0 0);
+    --chart-2: oklch(0.556 0 0);
+    --chart-3: oklch(0.439 0 0);
+    --chart-4: oklch(0.371 0 0);
+    --chart-5: oklch(0.269 0 0);
+    --radius: 0.625rem;
+    --sidebar: oklch(0.985 0 0);
+    --sidebar-foreground: oklch(0.145 0 0);
+    --sidebar-primary: oklch(0.205 0 0);
+    --sidebar-primary-foreground: oklch(0.985 0 0);
+    --sidebar-accent: oklch(0.97 0 0);
+    --sidebar-accent-foreground: oklch(0.205 0 0);
+    --sidebar-border: oklch(0.922 0 0);
+    --sidebar-ring: oklch(0.708 0 0);
+    --chart-positive: oklch(0.696 0.17 162.48);
+    --chart-negative: oklch(0.637 0.237 25.331);
+    --chart-background: oklch(1 0 0);
+    --chart-foreground: oklch(0.145 0.004 285);
+    --chart-foreground-muted: oklch(0.55 0.014 260);
+    --chart-line-primary: var(--chart-1);
+    --chart-line-secondary: var(--chart-2);
+    --chart-crosshair: oklch(0.4 0.1828 274.34);
+    --chart-grid: oklch(0.9 0 0);
+    --chart-brush-border: var(--chart-grid);
+    --chart-tooltip-background: var(--popover);
+    --chart-tooltip-foreground: var(--popover-foreground);
+    --chart-tooltip-muted: var(--muted-foreground);
+    --chart-marker-background: oklch(0.97 0.005 260);
+    --chart-marker-border: oklch(0.85 0.01 260);
+    --chart-marker-foreground: oklch(0.3 0.01 260);
+    --chart-label: oklch(0.45 0.01 260);
+    --chart-scale-mix: oklch(1 0 0);
+    --chart-scale-01: oklch(0.922 0 0);
+    --chart-scale-02: color-mix(in oklab, var(--chart-1) 35%, var(--chart-scale-mix));
+    --chart-scale-03: color-mix(in oklab, var(--chart-1) 55%, var(--chart-scale-mix));
+    --chart-scale-04: color-mix(in oklab, var(--chart-1) 78%, var(--chart-scale-mix));
+    --chart-scale-05: var(--chart-1);
+    --chart-scale-pattern-color: oklch(1 0 0);
+    --chart-indicator-color: oklch(0.21 0.006 285);
+    --chart-indicator-secondary-color: oklch(0.913 0 0);
+    --chart-marker-badge-background: oklch(0 0 0);
+    --chart-marker-badge-foreground: oklch(0.84 0 0);
+    --chart-segment-background: oklch(0.756 0 0 / 0.06);
+    --chart-segment-line: oklch(0.5 0 0 / 0.25);
+}
+
+.dark {
+    --background: oklch(0.145 0 0);
+    --foreground: oklch(0.985 0 0);
+    --card: oklch(0.205 0 0);
+    --card-foreground: oklch(0.985 0 0);
+    --popover: oklch(0.205 0 0);
+    --popover-foreground: oklch(0.985 0 0);
+    --primary: oklch(0.922 0 0);
+    --primary-foreground: oklch(0.205 0 0);
+    --secondary: oklch(0.269 0 0);
+    --secondary-foreground: oklch(0.985 0 0);
+    --muted: oklch(0.269 0 0);
+    --muted-foreground: oklch(0.708 0 0);
+    --accent: oklch(0.269 0 0);
+    --accent-foreground: oklch(0.985 0 0);
+    --destructive: oklch(0.704 0.191 22.216);
+    --border: oklch(1 0 0 / 10%);
+    --input: oklch(1 0 0 / 15%);
+    --ring: oklch(0.556 0 0);
+    --chart-1: oklch(0.87 0 0);
+    --chart-2: oklch(0.556 0 0);
+    --chart-3: oklch(0.439 0 0);
+    --chart-4: oklch(0.371 0 0);
+    --chart-5: oklch(0.269 0 0);
+    --sidebar: oklch(0.205 0 0);
+    --sidebar-foreground: oklch(0.985 0 0);
+    --sidebar-primary: oklch(0.488 0.243 264.376);
+    --sidebar-primary-foreground: oklch(0.985 0 0);
+    --sidebar-accent: oklch(0.269 0 0);
+    --sidebar-accent-foreground: oklch(0.985 0 0);
+    --sidebar-border: oklch(1 0 0 / 10%);
+    --sidebar-ring: oklch(0.556 0 0);
+    --chart-positive: oklch(0.765 0.177 163.223);
+    --chart-negative: oklch(0.704 0.191 22.216);
+    --chart-background: oklch(0.145 0 0);
+    --chart-foreground: oklch(0.45 0 0);
+    --chart-foreground-muted: oklch(0.65 0.01 260);
+    --chart-crosshair: oklch(0.45 0 0);
+    --chart-grid: oklch(0.25 0 0);
+    --chart-brush-border: var(--chart-grid);
+    --chart-marker-background: oklch(0.25 0.01 260);
+    --chart-marker-border: oklch(0.4 0.01 260);
+    --chart-marker-foreground: oklch(0.9 0 0);
+    --chart-label: oklch(0.75 0.01 260);
+    --chart-scale-mix: oklch(0.25 0 0);
+    --chart-scale-01: oklch(0.3 0 0);
+    --chart-scale-02: color-mix(in oklab, var(--chart-1) 35%, var(--chart-scale-mix));
+    --chart-scale-03: color-mix(in oklab, var(--chart-1) 55%, var(--chart-scale-mix));
+    --chart-scale-04: color-mix(in oklab, var(--chart-1) 78%, var(--chart-scale-mix));
+    --chart-scale-05: var(--chart-1);
+    --chart-scale-pattern-color: oklch(0.145 0 0);
+    --chart-indicator-color: oklch(1 0 0);
+    --chart-indicator-secondary-color: oklch(0.145 0 0);
+    --chart-marker-badge-background: oklch(1 0 0);
+    --chart-marker-badge-foreground: oklch(0.15 0 0);
+    --chart-segment-background: oklch(0.41 0.0127 248.14 / 0.25);
+    --chart-segment-line: oklch(1 0 0 / 0.25);
+}
+
+@layer base {
+  * {
+    @apply border-border outline-ring/50;
+    }
+  body {
+    @apply bg-background text-foreground;
+    }
+  html {
+    @apply font-sans;
+    }
+}
+/* ================================================================
+   Portfolio: palette verde del Life OS, font locali, ritocchi
+   ================================================================ */
+
+@font-face{font-family:"Newsreader";src:url("/assets/fonts/Newsreader.woff2") format("woff2");font-weight:200 800;font-style:normal;font-display:swap}
+@font-face{font-family:"Newsreader";src:url("/assets/fonts/Newsreader-Italic.woff2") format("woff2");font-weight:200 800;font-style:italic;font-display:swap}
+@font-face{font-family:"DM Mono";src:url("/assets/fonts/dm_mono_regular.woff2") format("woff2");font-weight:400;font-display:swap}
+@font-face{font-family:"DM Mono";src:url("/assets/fonts/dm_mono_medium.woff2") format("woff2");font-weight:500;font-display:swap}
+
+/* I componenti di Kokonut e Bklit usano zinc e blue: li riporto sulla palette del sito,
+   così restano coerenti senza riscriverli. */
+@theme {
+  --color-zinc-50:  #f6f8f4;
+  --color-zinc-100: #eef1ea;
+  --color-zinc-200: #e2e8dd;
+  --color-zinc-300: #c8d1c5;
+  --color-zinc-400: #98a69b;
+  --color-zinc-500: #6c7a70;
+  --color-zinc-600: #4e5b52;
+  --color-zinc-700: #36433b;
+  --color-zinc-800: #223028;
+  --color-zinc-900: #16201a;
+  --color-zinc-950: #101a14;
+  --color-blue-400: #8fd0a8;
+  --color-blue-500: #448361;
+  --color-blue-600: #3a7154;
+
+  --color-paper: #eef1ea;
+  --color-paper-2: #e2e8dd;
+  --color-ink: #16201a;
+  --color-forest: #14231b;
+  --color-forest-2: #1c3125;
+  --color-leaf: #448361;
+  --color-leaf-soft: #dbe8dc;
+  --color-mint: #8fd0a8;
+  --color-on-dark: #e8efe6;
+
+  --ease-out-soft: cubic-bezier(.2,.7,.1,1);
+  --ease-in-out-soft: cubic-bezier(.76,0,.24,1);
+}
+
+:root {
+  --background: #eef1ea;
+  --foreground: #16201a;
+  --card: #f6f8f4;
+  --card-foreground: #16201a;
+  --popover: #f6f8f4;
+  --popover-foreground: #16201a;
+  --primary: #14231b;
+  --primary-foreground: #e8efe6;
+  --secondary: #e2e8dd;
+  --secondary-foreground: #16201a;
+  --muted: #e2e8dd;
+  --muted-foreground: #5f6d63;
+  --accent: #dbe8dc;
+  --accent-foreground: #14231b;
+  --border: rgba(22,32,26,.16);
+  --input: rgba(22,32,26,.22);
+  --ring: #448361;
+  --radius: .5rem;
+
+  /* scala della heatmap: dalla carta al verde bosco */
+  --chart-1: #448361;
+  --chart-scale-mix: #eef1ea;
+  --chart-scale-01: #e2e8dd;
+  --chart-scale-02: #b9d4bf;
+  --chart-scale-03: #7fb293;
+  --chart-scale-04: #448361;
+  --chart-scale-05: #1f4a33;
+  --chart-label: #5f6d63;
+  --chart-foreground-muted: #5f6d63;
+  --chart-grid: rgba(22,32,26,.1);
+  --chart-tooltip-background: #14231b;
+  --chart-tooltip-foreground: #e8efe6;
+  --chart-tooltip-muted: rgba(232,239,230,.62);
+  --chart-background: #eef1ea;
+}
+
+.dark {
+  --background: #14231b;
+  --foreground: #e8efe6;
+  --card: #1c3125;
+  --card-foreground: #e8efe6;
+  --muted: #1c3125;
+  --muted-foreground: rgba(232,239,230,.62);
+  --border: rgba(232,239,230,.14);
+  --ring: #8fd0a8;
+  --chart-1: #8fd0a8;
+  --chart-scale-mix: #14231b;
+  --chart-scale-01: #223028;
+  --chart-background: #14231b;
+  --chart-label: rgba(232,239,230,.62);
+  --chart-foreground-muted: rgba(232,239,230,.62);
+}
+
+@layer base {
+  html { scroll-behavior: smooth; -webkit-text-size-adjust: 100%; }
+  body {
+    font-family: var(--font-serif);
+    font-size: clamp(16px, 1.05vw + 12px, 19px);
+    line-height: 1.5;
+    font-optical-sizing: auto;
+    -webkit-font-smoothing: antialiased;
+    overflow-x: hidden;
+  }
+  ::selection { background: #448361; color: #fff; }
+  :focus-visible { outline: 2px solid #448361; outline-offset: 3px; }
+}
+
+@layer components {
+  .eyebrow { font-family: var(--font-sans); font-size: .68rem; letter-spacing: .2em; text-transform: uppercase; font-weight: 500; color: var(--muted-foreground); }
+  .num { font-family: var(--font-mono); font-size: .7rem; letter-spacing: .04em; color: #448361; }
+  .dark .num { color: #8fd0a8; }
+  .gut { padding-inline: clamp(16px, 4.2vw, 64px); }
+  .link-u { display: inline-block; font-family: var(--font-sans); font-size: .7rem; letter-spacing: .18em; text-transform: uppercase; font-weight: 500; padding-bottom: .4em;
+    background: linear-gradient(currentColor, currentColor) 0 100% / 100% 1px no-repeat; transition: background-size .45s var(--ease-out-soft), color .2s; }
+  .link-u:hover { background-size: 0 1px; background-position: 100% 100%; color: #448361; }
+  .dark .link-u:hover { color: #8fd0a8; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+}
+
+/* Indice laterale di Kokonut: lo stacco dalla griglia e lo fisso a destra, così le fasce scure
+   restano a tutta larghezza. Una pillola scura lo rende leggibile sia sulla carta sia sul bosco.
+   Sotto i 1280 px non c'è spazio e lo nascondo. */
+.site-index { display: block !important; }
+.site-index > nav {
+  position: fixed !important;
+  right: 10px;
+  top: calc(50vh - 150px) !important;
+  z-index: 40;
+  width: 26px !important;
+  padding: 10px 6px;
+  border-radius: 9999px;
+  background: rgba(20, 35, 27, .88);
+}
+.site-index > nav button > span { background-color: rgba(232, 239, 230, .3) !important; }
+.site-index > nav button[data-state="passed"] > span { background-color: rgba(232, 239, 230, .85) !important; }
+.site-index > nav button[data-state="current"] > span { background-color: #8fd0a8 !important; }
+.site-index > nav > div > span[aria-hidden] { background-color: #e8efe6 !important; }
+.site-index > nav > div > span[aria-hidden]:last-child { background-color: #e8efe6 !important; color: #14231b !important; border-color: transparent !important; right: 28px !important; }
+@media (max-width: 1279px) { .site-index > nav { display: none !important; } }
+
+@keyframes blink { 50% { opacity: 0; } }
