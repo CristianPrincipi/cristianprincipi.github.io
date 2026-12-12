@@ -34,7 +34,7 @@ const it = {
     facts: [
       "Python asincrono su API Claude, Notion, Google Calendar e Telegram",
       "Retry con backoff, timeout, log strutturati, errori notificati in chat",
-      "Test offline, CI e deploy automatico su Railway",
+      "Test offline, CI e deploy automatico in Docker sul mio server",
     ],
     cmds: [
       "spesa nel mese corrente",
@@ -234,7 +234,7 @@ const en: Copy = {
     facts: [
       "Async Python on the Claude, Notion, Google Calendar and Telegram APIs",
       "Retries with backoff, timeouts, structured logs, errors reported in chat",
-      "Offline tests, CI and automatic deploy to Railway",
+      "Offline tests, CI and automatic Docker deploy to my own server",
     ],
     cmds: [
       "expense in the current month",
